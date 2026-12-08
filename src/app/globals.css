@@ -9,8 +9,8 @@
   --paper: #f6ead0;
   --night: #120d1c;
   --panel: rgba(34, 16, 18, 0.78);
-  --serif: var(--font-serif), "Cormorant Garamond", Georgia, serif;
-  --deva: var(--font-deva), "Noto Serif Devanagari", serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --deva: "Tiro Devanagari Hindi", "Noto Serif Devanagari", "Nirmala UI", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);

@@ -1,20 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Tiro_Devanagari_Hindi } from "next/font/google";
 import "./globals.css";
-
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-  display: "swap",
-});
-const deva = Tiro_Devanagari_Hindi({
-  subsets: ["devanagari", "latin"],
-  weight: "400",
-  variable: "--font-deva",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Kaseesh & Vineet · 10 February 2027",
@@ -29,9 +14,19 @@ export const viewport: Viewport = {
   themeColor: "#2a1414",
 };
 
+// Fonts load at runtime (with system fallbacks) so the static build never depends on a font download.
+const FONTS =
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Tiro+Devanagari+Hindi&display=swap";
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${deva.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href={FONTS} />
+      </head>
       <body>{children}</body>
     </html>
   );
